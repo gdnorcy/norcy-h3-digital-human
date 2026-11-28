@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数字人成片台 · 使用教程</title>
+<style>
+  :root{
+    --bg:#0e1014; --panel:#171a20; --panel2:#1e222a; --panel3:#232833;
+    --line:#2a2f3a; --txt:#e8ebf0; --dim:#8b93a3; --dim2:#5f6776;
+    --accent:#ff8a3d; --accent2:#ffb37a;
+    --ok:#35c98a; --warn:#f5b544; --err:#ff5c5c;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:34px 22px 80px}
+  header.top{padding:6px 0 26px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  h1{font-size:30px;margin:0 0 10px;letter-spacing:.4px}
+  h1 span{color:var(--accent)}
+  .lede{font-size:17px;color:var(--dim);margin:0}
+  .lede b{color:var(--txt)}
+  h2{font-size:21px;margin:44px 0 14px;display:flex;align-items:center;gap:11px}
+  h2 .n{
+    flex:0 0 auto;width:29px;height:29px;border-radius:9px;background:var(--accent);color:#1a1205;
+    font-size:15px;font-weight:800;display:grid;place-items:center;
+  }
+  h3{font-size:16.5px;margin:24px 0 8px}
+  p{margin:10px 0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+  @media(max-width:720px){.grid3{grid-template-columns:1fr}}
+  .item{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  .item .t{font-weight:700;font-size:16.5px;margin-bottom:7px;color:var(--accent2)}
+  .item .d{font-size:14.5px;color:var(--dim)}
+  .item .tag{
+    display:block;margin-top:11px;font-size:13.5px;line-height:1.6;color:var(--accent2);
+    border-top:1px dashed var(--line);padding-top:10px;
+  }
+  table{width:100%;border-collapse:collapse;margin:14px 0;background:var(--panel);
+        border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:15px}
+  th,td{padding:12px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--panel2);font-weight:700;font-size:14px;color:var(--dim)}
+  tr:last-child td{border-bottom:none}
+  .btnchip{
+    display:inline-block;background:var(--panel3);border:1px solid var(--line);border-radius:9px;
+    padding:2px 9px;font-weight:700;white-space:nowrap;font-size:14.5px;color:var(--txt)
+  }
+  .say{
+    background:rgba(255,138,61,.09);border:1px dashed rgba(255,138,61,.45);border-radius:var(--r);
+    padding:15px 19px;margin:14px 0;font-size:16.5px
+  }
+  .say b{color:var(--accent)}
+  .note{
+    border-left:3px solid var(--dim2);background:var(--panel);border-radius:0 10px 10px 0;
+    padding:13px 17px;margin:14px 0;font-size:14.5px;color:var(--dim)
+  }
+  .note b{color:var(--txt)}
+  .warn{border-left-color:var(--accent);background:rgba(255,138,61,.07);color:var(--accent2)}
+  .warn b{color:var(--accent)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+  .g{background:var(--ok)} .y{background:var(--warn)} .r{background:var(--err)}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px;margin:10px 0}
+  details summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;font-size:15.5px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"＋";color:var(--accent);font-weight:800;margin-right:11px}
+  details[open] summary::before{content:"－"}
+  details .body{padding:13px 0 16px;color:var(--dim);font-size:15px;border-top:1px solid var(--line)}
+  details .body b{color:var(--txt)}
+  footer{margin-top:46px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);font-size:15px}
+  footer b{color:var(--txt)}
+  .big{font-size:17.5px}
+  code{background:var(--panel3);border-radius:6px;padding:1px 7px;font-size:14.5px;color:var(--accent2)}
+
+  /* 结构示意图（不再随包分发实拍截图）*/
+  figure{margin:18px 0;background:var(--panel);border:1px solid var(--line);
+         border-radius:var(--r);padding:10px;overflow:hidden}
+  figcaption{font-size:13.5px;color:var(--dim);padding:9px 6px 2px;text-align:center}
+
+  /* 三步小流程 */
+  .flow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:center;gap:0;margin:18px 0}
+  @media(max-width:720px){.flow{grid-template-columns:1fr;gap:10px}.flow .arw{transform:rotate(90deg)}}
+  .flow .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:center}
+  .flow .box .k{font-size:13px;color:var(--dim);margin-bottom:6px}
+  .flow .box .v{font-weight:700;font-size:16px;color:var(--accent2)}
+  .flow .arw{text-align:center;color:var(--dim2);font-size:20px}
+
+  /* 大号数字清单 */
+  ol.big4{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+  ol.big4 li{counter-increment:s;position:relative;padding:13px 16px 13px 58px;margin:9px 0;
+             background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:15.5px}
+  ol.big4 li::before{
+    content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:30px;height:30px;border-radius:9px;background:var(--accent);color:#1a1205;
+    font-weight:800;font-size:15px;display:grid;place-items:center;
+  }
+  .cost{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+  @media(max-width:720px){.cost{grid-template-columns:1fr}}
+  .cost .c{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:center}
+  .cost .c .k{font-size:13.5px;color:var(--dim)}
+  .cost .c .v{font-size:26px;font-weight:800;color:var(--accent);margin:6px 0 2px;letter-spacing:.5px}
+  .cost .c .s{font-size:13px;color:var(--dim2)}
+  .todo{background:rgba(255,138,61,.08);border:1px dashed rgba(255,138,61,.5);border-radius:12px;
+        padding:14px 18px;margin:12px 0;color:var(--accent2);font-size:15px}
+  .dl{background:rgba(255,138,61,.08);border:1px solid rgba(255,138,61,.45);border-radius:12px;
+      padding:15px 18px;margin:12px 0;font-size:16px}
+  .dl a{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,138,61,.5)}
+  .dl a:hover{color:var(--accent2)}
+  .dl .u{color:var(--dim2);font-size:13.5px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>数字人成片台 · <span>使用教程</span></h1>
+  <p class="lede">给<b>用的人</b>看。不用懂技术 —— 你只要<b>说几句话、点几个按钮</b>。</p>
+</header>
+
+<h2><span class="n">1</span>它是干什么的</h2>
+<p class="big"><b>你给三样东西，它还你一条你本人出镜的口播视频。</b>不用拍、不用剪、不用录音。</p>
+
+<div class="flow">
+  <div class="box"><div class="k">你给的</div><div class="v">照片 + 录音 + 文字</div></div>
+  <div class="arw">→</div>
+  <div class="box"><div class="k">你在网页上</div><div class="v">点几个按钮</div></div>
+  <div class="arw">→</div>
+  <div class="box"><div class="k">你拿到的</div><div class="v">一条完整视频</div></div>
+</div>
+
+<h2><span class="n">2</span>先准备三样东西（外加一样可选）</h2>
+
+<table>
+  <tr><th style="width:22%">给什么</th><th>具体要求</th></tr>
+  <tr>
+    <td><b>1 · 一张照片</b></td>
+    <td>人物清晰正面，半身 / 全身 / 头像都行。<br>
+        ⚠️ <b>照片的背景会一起进画面</b>，挑一张你愿意一直待在里面的（办公室 / 店面 / 家里 / 纯色底都行）</td>
+  </tr>
+  <tr>
+    <td><b>2 · 一段录音</b></td>
+    <td><b>10~20 秒</b>，你本人说话，环境安静。这是「声音的模板」，说满 20 秒就够，再长也没用</td>
+  </tr>
+  <tr>
+    <td><b>3 · 这段文字</b></td>
+    <td>这期要讲的话，直接打字发过去，长短都行。<br>
+        数字建议写中文读音（写「八十五平」不写「85平」）</td>
+  </tr>
+</table>
+
+<div class="say">
+  <b>＋1 样可选 · 一段「情绪参考」录音</b><br>
+  10~20 秒，随便一段你觉得<b>语气对味</b>的录音（别人说的、影视片段都行）。<br>
+  给了它，成片说话的<b>情绪会更贴近那段录音</b>；<b>不给也完全能用</b>。
+</div>
+
+<p class="note">
+  🎯 <b>挑的时候记住一句：情绪要对味，声音要接近你本人。</b><br>
+  同性别、年龄相仿的参考效果最好；挑一条跟你反差很大的（你偏低音、参考是细高音），
+  出来会<b>不像你</b>。默认力度就够了，<b>不用</b>要求"调到最满"。
+</p>
+
+<p class="note"><b>只用准备这一次</b> —— 照片、录音、情绪参考都能一直复用，以后每期只要给文字。</p>
+
+<h3>⚠️ 录音有两种用法，发的时候顺手说一句</h3>
+
+<table>
+  <tr><th style="width:34%">你发的录音是</th><th>它会怎么做</th><th>什么时候用这种</th></tr>
+  <tr>
+    <td><b>10~20 秒的「声音模板」</b>（默认）</td>
+    <td>用这段声音<b>克隆</b>你的音色，再把你写的稿子念出来</td>
+    <td><b>最常用</b>：想让它念你新写的稿子。以后每期只给文字就行</td>
+  </tr>
+  <tr>
+    <td><b>你自己念好的一整段语音</b></td>
+    <td><b>不克隆</b>，直接用这段语音切段出片 —— 声音、语气都是你当时那样</td>
+    <td>已经录好了 / 想用真人原声 / 想省掉克隆那一步</td>
+  </tr>
+</table>
+
+<p class="note">
+  第二种用法，文字<b>可以一起给</b>（你念的那份稿子），<b>不给也行</b> ——
+  助理会先把你说的内容<b>听写成文字</b>给你核对（第一次用它可能要装一下识别环境，稍等几分钟）。<br>
+  听写难免出错，特别是<b>同音字</b>和<b>中英文夹着说</b>的地方（「B-roll」可能写成「必剪肉」）——
+  页面上每段文字右边都有 <b>✎</b>，<b>点一下就能当场改</b>，改完再往下走。
+</p>
+
+<h2><span class="n">3</span>第一次用：跟助理说三句话</h2>
+
+<table>
+  <tr><th style="width:42%">你说</th><th>作用</th></tr>
+  <tr><td><span class="btnchip">数据放在 D 盘</span></td><td>把照片 / 语音 / 成片存到 D 盘（见下方说明）</td></tr>
+  <tr><td><span class="btnchip">帮我建客户：你的名字</span></td><td>开一个你自己的档案</td></tr>
+  <tr><td><span class="btnchip">我要测试 Key</span></td><td>领一个能出片的额度。<b>不用去任何网站注册申请</b></td></tr>
+</table>
+
+<p class="note">
+  💾 <b>为什么第一件事是选存放位置？</b><br>
+  出片很占地方 —— <b>实测 6 期约 1 GB</b>，做几十期轻松几十 GB。技能包默认装在 C 盘，不挪迟早把系统盘塞满。<br>
+  说一句「<b>数据放在 D 盘</b>」就行：助理会建好目录、写好设置，并把已有数据搬过去
+  （<b>先复制校验，确认无误才删原件</b>）。想放别的位置也行，说清楚目录即可。换完如果看板开着，<b>重启一下看板</b>。
+</p>
+
+<p class="warn note">
+  💰 拿到测试 Key 后，<b>先充 10 元额度再开跑</b>（出片是云端渲染，要扣费，余额不足会直接失败）。<br>
+  跑一两期看看效果；<b>测试满意、要用在你自己生产上之后</b>，再找NORCY安排<b>付费独立部署</b>。
+</p>
+
+<h2><span class="n">4</span>出片三步</h2>
+
+<h3>第 1 步 · 把素材发过去</h3>
+<p>跟助理说一句「<b>这期的口播词是……</b>」，然后把<b>照片、录音、文字</b>一起发给它（有情绪参考也一起给）。剩下的交给它。</p>
+<p class="note">录音是「<b>声音模板</b>」还是「<b>你念好的一整段</b>」，<b>顺手说一句</b> —— 两种用法出来的东西不一样（见上面那张表）。</p>
+
+<h3>第 2 步 · 看板自动打开</h3>
+<p>助理会直接把网页给你开好，<b>你不用自己动手</b>。没开的话：技能文件夹里双击 <code>启动看板.bat</code>，浏览器会自动弹出页面。</p>
+
+<figure>
+  <svg viewBox="0 0 820 132" width="100%" role="img" aria-label="四个步骤进度示意">
+    <rect x="1" y="1" width="818" height="130" rx="10" fill="#181b21" stroke="#2e3340"/>
+    <rect x="18" y="20" width="784" height="34" rx="8" fill="#22262f" stroke="#2e3340"/>
+    <circle cx="40" cy="37" r="9" fill="#39c07a"/>
+    <text x="40" y="41" font-size="11" fill="#14161a" text-anchor="middle" font-weight="700">✓</text>
+    <text x="60" y="42" font-size="14" fill="#e8eaee">生成语音</text>
+    <line x1="140" y1="37" x2="182" y2="37" stroke="#3c424f" stroke-width="2"/>
+    <circle cx="205" cy="37" r="9" fill="#e8b13a"/>
+    <text x="205" y="41" font-size="11" fill="#14161a" text-anchor="middle" font-weight="700">2</text>
+    <text x="225" y="42" font-size="14" fill="#e8eaee">确认切割</text>
+    <line x1="305" y1="37" x2="347" y2="37" stroke="#3c424f" stroke-width="2"/>
+    <circle cx="370" cy="37" r="9" fill="#3c424f"/>
+    <text x="370" y="41" font-size="11" fill="#a7aebb" text-anchor="middle" font-weight="700">3</text>
+    <text x="390" y="42" font-size="14" fill="#a7aebb">首段验证</text>
+    <line x1="470" y1="37" x2="512" y2="37" stroke="#3c424f" stroke-width="2"/>
+    <circle cx="535" cy="37" r="9" fill="#3c424f"/>
+    <text x="535" y="41" font-size="11" fill="#a7aebb" text-anchor="middle" font-weight="700">4</text>
+    <text x="555" y="42" font-size="14" fill="#a7aebb">批量生成</text>
+    <text x="18" y="86" font-size="12.5" fill="#a7aebb">进度一目了然：绿 = 已完成，黄 = 正在做，灰 = 还没开始</text>
+    <text x="18" y="110" font-size="12.5" fill="#71798a">用的是「你念好的一整段语音」时，第一步显示「准备语音」，按钮是 ▶ 开始切割</text>
+  </svg>
+  <figcaption>四个步骤：生成语音 → 确认切割 → 首段验证 → 批量生成</figcaption>
+</figure>
+
+
+<p class="note">用的是「你念好的一整段语音」时，第一步显示的是<b>准备语音</b>，按钮是 <b>▶ 开始切割</b> —— 其余完全一样。</p>
+
+<h3>第 3 步 · 按顺序点按钮</h3>
+
+<ol class="big4">
+  <li><b>▶ 生成语音</b> —— 用你的声音把文字念一遍，并自动排好分段。点一下，等它好</li>
+  <li><b>✅ 确认切割方案</b> —— 列出每段多长、说什么。扫一眼，没问题就点（<b>这一步不花钱</b>）</li>
+  <li><b>▶ 生成首段</b> —— 只做第 1 段，出来就能播。看一眼好不好</li>
+  <li><b>▶ 继续生成剩余</b> —— 做剩下的段。第 1 段满意了再点</li>
+</ol>
+
+<div class="say">
+  <b>全部做完 → 勾选卡片左上角的圆点 → 点「🎬 合并成片」→ 拿到成片。</b>
+</div>
+
+<figure>
+  <svg viewBox="0 0 820 196" width="100%" role="img" aria-label="单张卡片与底部合并栏示意">
+    <rect x="1" y="1" width="818" height="194" rx="10" fill="#181b21" stroke="#2e3340"/>
+    <rect x="20" y="18" width="380" height="120" rx="9" fill="#22262f" stroke="#2e3340"/>
+    <circle cx="40" cy="38" r="7" fill="#ff8a3d"/>
+    <text x="56" y="43" font-size="13" fill="#e8eaee">镜 1 · 12 秒 · 36 字</text>
+    <rect x="34" y="56" width="352" height="42" rx="6" fill="#1a1d23" stroke="#2e3340"/>
+    <text x="46" y="74" font-size="11.5" fill="#a7aebb">这里显示这一段的台词，点 ✎ 能当场改</text>
+    <text x="46" y="90" font-size="11.5" fill="#71798a">时长 / 字数 / 当前版本号都在这一行</text>
+    <rect x="34" y="108" width="112" height="22" rx="6" fill="#1a1d23" stroke="#2e3340"/>
+    <text x="90" y="123" font-size="11.5" fill="#ffd9b0" text-anchor="middle">↻ 再跑一版</text>
+    <rect x="154" y="108" width="140" height="22" rx="6" fill="#1a1d23" stroke="#2e3340"/>
+    <text x="224" y="123" font-size="11.5" fill="#ffd9b0" text-anchor="middle">▶ 单独生成这镜</text>
+    <rect x="20" y="150" width="782" height="30" rx="8" fill="#22262f" stroke="#2e3340"/>
+    <text x="36" y="170" font-size="12.5" fill="#a7aebb">勾选卡片左上角的圆点，再点右边这个 —— 勾选顺序就是成片顺序</text>
+    <rect x="646" y="154" width="140" height="22" rx="6" fill="#1a1d23" stroke="#ff8a3d"/>
+    <text x="716" y="169" font-size="11.5" fill="#ff8a3d" text-anchor="middle">🎬 合并成片</text>
+  </svg>
+  <figcaption>单张卡片上的按钮 + 底部合并栏</figcaption>
+</figure>
+
+
+<p class="note"><b>为什么先只跑第 1 段？</b>万一风格不对，<b>最多只花 1 段的钱</b>，不会一次性把整期的钱花光。</p>
+<p class="note"><b>勾选顺序就是成片顺序</b> —— 先点哪个，哪个就排第 1 位。</p>
+
+<h2><span class="n">5</span>要花多少钱、要等多久</h2>
+
+<div class="cost">
+  <div class="c"><div class="k">一条 15 秒的视频</div><div class="v">不到 1 元</div><div class="s">平均，按币折算</div></div>
+  <div class="c"><div class="k">要等多久</div><div class="v">8 分钟左右</div><div class="s">忙的时候更久</div></div>
+  <div class="c"><div class="k">重做一条</div><div class="v">只花这一条</div><div class="s">不会重跑整期</div></div>
+</div>
+
+<p class="note">报价口径：<b>1 个币 = 0.004 元</b>（100 币 = 0.4 元）。<br>
+跑的时候不用一直盯着 —— <b>只要电脑不关机，后台会自己跑</b>。</p>
+
+<h2><span class="n">6</span>技能包下载</h2>
+
+<p class="big"><b>📦 下载地址（飞书文档）</b></p>
+<p class="dl"><a href="https://my.feishu.cn/docx/Sb4jdXZNnoOhXvxSvX3cxKl1nLe" target="_blank" rel="noopener">数字人成片台 · 使用教程</a>
+  <br><span class="u">https://my.feishu.cn/docx/Sb4jdXZNnoOhXvxSvX3cxKl1nLe</span></p>
+<p class="note">那份文档的「技能包下载」一节里就是附件，点一下即可下载。</p>
+
+<p>文档里放着：</p>
+<ul>
+  <li>技能包（压缩包，解压即用）</li>
+  <li>最新版《使用教程》</li>
+  <li>更新记录</li>
+</ul>
+
+<p><b>怎么装（三步）</b></p>
+<ol class="big4">
+  <li>解压压缩包，得到 <code>NORCY H3数字人口播版</code> 文件夹</li>
+  <li>整个文件夹放到：<code>C:\Users\你的用户名\.workbuddy\skills\</code></li>
+  <li>重启 WorkBuddy，跟助理说一句「<b>用NORCY H3数字人口播版</b>」</li>
+</ol>
+
+<h2><span class="n">7</span>不满意怎么办</h2>
+
+<table>
+  <tr><th style="width:30%">想干什么</th><th>怎么做</th></tr>
+  <tr><td>这一段不喜欢</td><td>卡片上点 <b>↻ 再跑一版</b>，会出 v2；<b>旧的 v1 不会被删</b>，点版本号就能切回去看</td></tr>
+  <tr><td>只重做某一段</td><td>点那张卡片上的 <b>▶ 单独生成这镜</b></td></tr>
+  <tr><td>整段文字都要改</td><td>跟助理说「这期文案改成……」，重新规划一次，<b>已经做好的版本不会丢</b></td></tr>
+</table>
+
+<h2><span class="n">8</span>看板上的状态怎么看</h2>
+
+<table>
+  <tr><th style="width:34%">看到</th><th style="width:30%">意思</th><th>怎么办</th></tr>
+  <tr><td>右上角 <span class="dot g"></span><b>后台待命</b></td><td>一切正常</td><td>——</td></tr>
+  <tr><td>右上角 <span class="dot y"></span><b>后台在跑</b></td><td>正在做</td><td>等</td></tr>
+  <tr><td>右上角 <span class="dot r"></span><b>后台离线</b></td><td>后台停了（关机 / 关掉窗口）</td><td>双击 <code>启动看板.bat</code></td></tr>
+  <tr><td>卡片 <b>转圈 · 已等 N 分</b></td><td>正在做</td><td>正常，一条一般 5~10 分钟</td></tr>
+  <tr><td>卡片 <b>红 ❌</b></td><td>这条没成</td><td>卡片上写了原因，点 <b>↻ 再跑一版</b> 再试</td></tr>
+</table>
+
+<p><b>想找以前做过的片子</b>：点右上角 <b>📁 历史</b>。</p>
+
+
+<h2><span class="n">9</span>常问的几句</h2>
+
+<details><summary>跑的时候能关电脑吗？</summary>
+  <div class="body">别关。关了下一次开机会从断点接着跑，但关掉的那段时间是不动的。</div></details>
+
+<details><summary>手机能看吗？</summary>
+  <div class="body">不能直接看（出于安全，只允许这台电脑访问）。要手机上看得跟助理说一声。</div></details>
+
+<details><summary>提示「没找到 API Key」？</summary>
+  <div class="body">第一次用都会这样，不是出错。跟助理说一句「<b>我要测试 Key</b>」即可。</div></details>
+
+<details><summary>黑窗口关了 / 一闪就没了？</summary>
+  <div class="body">窗口关了没关系，后台还在。要是闪过就没了、页面也打不开，<b>把这张页面截图发给助理</b>。</div></details>
+
+<details><summary>删掉某一期，视频会跟着没吗？</summary>
+  <div class="body">删除会问你两次，第二次选 <b>「只移出历史」</b> = 只从列表里移走，<b>视频一个都不删</b>（随时能找回）。选 <b>「连文件一起删」</b> 才是真删，<b>拿不回来</b>。</div></details>
+
+<details><summary>数据放哪？会把 C 盘占满吗？</summary>
+  <div class="body">默认跟技能包一起放 C 盘（系统盘）。<b>开工第一件事就说「把数据放到 D 盘」</b>，助理会建好目录并搬过去，几十 GB 也不会占着 C 盘。</div></details>
+
+<h2><span class="n">10</span>看不懂怎么办</h2>
+<p class="big"><b>截个图发给助理，说「这里不对」。</b>它看得懂页面、也能查原因，接着会帮你处理。</p>
+
+<footer>
+  <b>数字人成片台</b> · 使用教程　｜　有疑问就截图发给助理，比自己猜快得多。
+</footer>
+
+</div>
+</body>
+</html>

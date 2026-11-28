@@ -1,0 +1,9 @@
+Cobijada_H3_Hybrid_Uncensored_pruned_hybrid_int8_convrot_pruned.safetensors
+h3_upscaler_lms_v0.1.safetensors
+minimax-h3-realism-people-t2v-i2v-r2v_B.safetensors
+minimax_h3_audio_vae_fp32.safetensors
+minimax_h3_fl2v_lightx2v_turbo_4step_v0.1_comfy.safetensors
+minimax_h3_fused_refdelta_r1024_turbo8_mystic07_int8_convrot_0909.safetensors
+minimax_h3_video_vae_fp16.safetensors
+qwen3vl_32b_minimax_h3_int8_convrot.safetensors
+taeh3.safetensors

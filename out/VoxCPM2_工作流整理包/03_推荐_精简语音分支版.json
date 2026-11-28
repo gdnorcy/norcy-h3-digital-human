@@ -1,0 +1,105 @@
+{
+  "58": {
+    "class_type": "LoadAudio",
+    "inputs": {
+      "audio": "REPLACE_你的音色样本.wav",
+      "audioUI": ""
+    },
+    "_meta": {
+      "title": "Load Audio"
+    }
+  },
+  "59": {
+    "class_type": "SaveAudio",
+    "inputs": {
+      "filename_prefix": "audio/output",
+      "audio": [
+        "60",
+        0
+      ],
+      "audioUI": ""
+    },
+    "_meta": {
+      "title": "Save Audio (FLAC) (DEPRECATED)"
+    }
+  },
+  "60": {
+    "class_type": "上游服务_VoxCPM_Generate",
+    "inputs": {
+      "seed": 510925370386024,
+      "control_instruction": "",
+      "ultimate_clone": true,
+      "cfg_value": 2,
+      "max_len": 4096,
+      "reference_audio": [
+        "58",
+        0
+      ],
+      "reference_audio_text": [
+        "63",
+        0
+      ],
+      "normalize_text": false,
+      "model": [
+        "61",
+        0
+      ],
+      "text": [
+        "64",
+        0
+      ],
+      "retry_badcase": true,
+      "inference_steps": 10,
+      "denoise_reference": false
+    },
+    "_meta": {
+      "title": "上游服务 VoxCPM Generate Speech"
+    }
+  },
+  "61": {
+    "class_type": "上游服务_VoxCPM_LoadModel",
+    "inputs": {
+      "lora_name": "voxcpm-zhenzhen-3000.safetensors",
+      "model_name": "VoxCPM2",
+      "optimize": false
+    },
+    "_meta": {
+      "title": "上游服务 VoxCPM Load Model"
+    }
+  },
+  "62": {
+    "class_type": "Qwen3ASRLoader",
+    "inputs": {
+      "model_name": "Qwen3-ASR-1.7B"
+    },
+    "_meta": {
+      "title": "Qwen3-ASR Loader"
+    }
+  },
+  "63": {
+    "class_type": "Qwen3ASRTranscribe",
+    "inputs": {
+      "language": "Chinese",
+      "model": [
+        "62",
+        0
+      ],
+      "audio": [
+        "58",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Qwen3-ASR Transcribe"
+    }
+  },
+  "64": {
+    "class_type": "CR Prompt Text",
+    "inputs": {
+      "prompt": "在这里粘贴本期口播文案（方言/多语种均可，建议不超过400字）"
+    },
+    "_meta": {
+      "title": "⚙️ CR Prompt Text"
+    }
+  }
+}

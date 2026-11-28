@@ -1,0 +1,467 @@
+{
+  "88": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "score_1, score_2, score_3,bad anatomy, bad proportions, deformed anatomy, deformed face, deformed eyes, text, multiple fingers,azyneg, lazyhand, censored, mosaic censoring, photorealistic, realistic, artist name, signature, lowres, bad anatomy, bad hands, text, error, missing fingers, extra fingers, fewer digits, cropped, worst quality, low quality, jpeg artifacts, watermark, username, sketch, jpeg Closed eyes, artifacts, signature, watermark, username, simple background, conjoined, bad ai-generated, shiny clothes, shiny skin, gold skin, white hair, halo,three hands",
+      "clip": [
+        "92",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "89": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": [
+        "87",
+        0
+      ],
+      "clip": [
+        "92",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "68": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "weight_dtype": "default",
+      "unet_name": "anima_baseV10.safetensors"
+    },
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "69": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178939877528801.safetensors",
+      "strength_model": 1,
+      "model": [
+        "68",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "90": {
+    "class_type": "solarL_SaveImagesToZip",
+    "inputs": {
+      "zip": [
+        "91",
+        0
+      ],
+      "zip_filename": ""
+    },
+    "_meta": {
+      "title": "保存Zip格式"
+    }
+  },
+  "91": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "vae": [
+        "93",
+        0
+      ],
+      "samples": [
+        "85",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "70": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178939882400602.safetensors",
+      "strength_model": 1,
+      "model": [
+        "69",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "92": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "71": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178939887281303.safetensors",
+      "strength_model": 1,
+      "model": [
+        "70",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "93": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "72": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178939890802704.safetensors",
+      "strength_model": 1,
+      "model": [
+        "71",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "73": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178939895028505.safetensors",
+      "strength_model": 1,
+      "model": [
+        "72",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "74": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178939969424406.safetensors",
+      "strength_model": 1,
+      "model": [
+        "73",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "75": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178939972564307.safetensors",
+      "strength_model": 1,
+      "model": [
+        "74",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "76": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178939975787208.safetensors",
+      "strength_model": 1,
+      "model": [
+        "75",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "77": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178939978891809.safetensors",
+      "strength_model": 1,
+      "model": [
+        "76",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "78": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178939981739310.safetensors",
+      "strength_model": 1,
+      "model": [
+        "77",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "79": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178940048570211.safetensors",
+      "strength_model": 1,
+      "model": [
+        "78",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "58": {
+    "class_type": "LoadAudio",
+    "inputs": {
+      "audio": "80dabea445776e8c9ff017c26ba8a788e19ebfa3b07c9caec4ea44644623602f.wav",
+      "audioUI": ""
+    },
+    "_meta": {
+      "title": "Load Audio"
+    }
+  },
+  "59": {
+    "class_type": "SaveAudio",
+    "inputs": {
+      "filename_prefix": "audio/ComfyUI",
+      "audio": [
+        "60",
+        0
+      ],
+      "audioUI": ""
+    },
+    "_meta": {
+      "title": "Save Audio (FLAC) (DEPRECATED)"
+    }
+  },
+  "80": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178940051119712.safetensors",
+      "strength_model": 1,
+      "model": [
+        "79",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "81": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178940053634913.safetensors",
+      "strength_model": 1,
+      "model": [
+        "80",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "60": {
+    "class_type": "上游服务_VoxCPM_Generate",
+    "inputs": {
+      "seed": 510925370386024,
+      "control_instruction": "",
+      "ultimate_clone": true,
+      "cfg_value": 2,
+      "max_len": 4096,
+      "reference_audio": [
+        "58",
+        0
+      ],
+      "reference_audio_text": [
+        "63",
+        0
+      ],
+      "normalize_text": false,
+      "model": [
+        "61",
+        0
+      ],
+      "text": [
+        "64",
+        0
+      ],
+      "retry_badcase": true,
+      "inference_steps": 10,
+      "denoise_reference": false
+    },
+    "_meta": {
+      "title": "上游服务 VoxCPM Generate Speech"
+    }
+  },
+  "82": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178940056983414.safetensors",
+      "strength_model": 1,
+      "model": [
+        "81",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "61": {
+    "class_type": "上游服务_VoxCPM_LoadModel",
+    "inputs": {
+      "lora_name": "voxcpm-zhenzhen-3000.safetensors",
+      "model_name": "VoxCPM2",
+      "optimize": false
+    },
+    "_meta": {
+      "title": "上游服务 VoxCPM Load Model"
+    }
+  },
+  "83": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178940060351215.safetensors",
+      "strength_model": 1,
+      "model": [
+        "82",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "62": {
+    "class_type": "Qwen3ASRLoader",
+    "inputs": {
+      "model_name": "Qwen3-ASR-1.7B"
+    },
+    "_meta": {
+      "title": "Qwen3-ASR Loader"
+    }
+  },
+  "84": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "20260914-178940188973316.safetensors",
+      "strength_model": 1,
+      "model": [
+        "83",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "63": {
+    "class_type": "Qwen3ASRTranscribe",
+    "inputs": {
+      "language": "Chinese",
+      "model": [
+        "62",
+        0
+      ],
+      "audio": [
+        "58",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Qwen3-ASR Transcribe"
+    }
+  },
+  "85": {
+    "class_type": "KSampler",
+    "inputs": {
+      "scheduler": "beta",
+      "negative": [
+        "88",
+        0
+      ],
+      "denoise": 1,
+      "latent_image": [
+        "86",
+        0
+      ],
+      "seed": 598626327129635,
+      "cfg": 4.5,
+      "sampler_name": "er_sde",
+      "model": [
+        "84",
+        0
+      ],
+      "positive": [
+        "89",
+        0
+      ],
+      "steps": 4
+    },
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "64": {
+    "class_type": "CR Prompt Text",
+    "inputs": {
+      "prompt": "还在用老办法砌砖建房？早就落后了！五六个人，8~10天，工厂标准化模板现场浇筑，主体直接成型。省人工、工期短，一体剪力墙，结实抗震。川渝云贵老乡建房可以参考这套体系。"
+    },
+    "_meta": {
+      "title": "⚙️ CR Prompt Text"
+    }
+  },
+  "86": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "batch_size": 1,
+      "width": 80,
+      "height": 80
+    },
+    "_meta": {
+      "title": "Empty Latent Image"
+    }
+  },
+  "87": {
+    "class_type": "JjkText",
+    "inputs": {
+      "text": "这里不用输入任何提示词，不需要修改"
+    },
+    "_meta": {
+      "title": "Text"
+    }
+  }
+}

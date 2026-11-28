@@ -1,0 +1,127 @@
+{
+  "12": {
+    "class_type": "IndexTTS2Run",
+    "inputs": {
+      "emo_audio_prompt": [
+        "38",
+        0
+      ],
+      "use_emo_text_s2": false,
+      "emo_text_s2": "",
+      "num_beams": 3,
+      "max_text_tokens_per_sentence": 120,
+      "custom_cuda_kernel": false,
+      "unload_model": true,
+      "max_mel_tokens": 1500,
+      "emo_vector_s2": "",
+      "top_p": 0.8,
+      "emo_vector": "",
+      "use_random": false,
+      "deepspeed": false,
+      "emo_alpha_s2": 1,
+      "use_random_s2": false,
+      "top_k": 30,
+      "temperature": 0.8,
+      "use_emo_text": false,
+      "audio": [
+        "37",
+        0
+      ],
+      "text": [
+        "14",
+        0
+      ],
+      "emo_text": "",
+      "emo_alpha": 0
+    },
+    "_meta": {
+      "title": "IndexTTS2 Run"
+    }
+  },
+  "13": {
+    "class_type": "LoadAudio",
+    "inputs": {
+      "audio": "REPLACE_你的音色样本.wav",
+      "audioUI": ""
+    },
+    "_meta": {
+      "title": "Load Audio"
+    }
+  },
+  "14": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "在这里粘贴本期口播文案（建议不超过400字）"
+    },
+    "_meta": {
+      "title": "Text (Multiline)"
+    }
+  },
+  "37": {
+    "class_type": "AudioCrop",
+    "inputs": {
+      "start_time": "0:00",
+      "end_time": "0:12",
+      "audio": [
+        "13",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "AudioCrop"
+    }
+  },
+  "38": {
+    "class_type": "AudioCrop",
+    "inputs": {
+      "start_time": "0:00",
+      "end_time": "0:12",
+      "audio": [
+        "41",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "AudioCrop"
+    }
+  },
+  "17": {
+    "class_type": "SaveAudio",
+    "inputs": {
+      "filename_prefix": "audio/norcy",
+      "audio": [
+        "12",
+        0
+      ],
+      "audioUI": ""
+    },
+    "_meta": {
+      "title": "Save Audio (FLAC) (DEPRECATED)"
+    }
+  },
+  "39": {
+    "class_type": "SaveAudioMP3",
+    "inputs": {
+      "filename_prefix": "audio/ComfyUI",
+      "audio": [
+        "12",
+        0
+      ],
+      "audioUI": "",
+      "quality": "V0"
+    },
+    "_meta": {
+      "title": "Save Audio (MP3) (DEPRECATED)"
+    }
+  },
+  "41": {
+    "class_type": "LoadAudio",
+    "inputs": {
+      "audio": "REPLACE_情绪参考音频_可选.wav",
+      "audioUI": ""
+    },
+    "_meta": {
+      "title": "Load Audio"
+    }
+  }
+}

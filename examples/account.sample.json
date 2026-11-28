@@ -1,0 +1,10 @@
+{
+  "client": "启元科技",
+  "member": true,
+  "memberLevel": "plus",
+  "maxConcurrent": 3,
+  "expireDate": "2026-12-31",
+  "askedAt": "2026-09-16 17:00:00",
+  "lastConcurrencyFail": null,
+  "note": "客户开通了 plus 会员，支持 3 并发"
+}

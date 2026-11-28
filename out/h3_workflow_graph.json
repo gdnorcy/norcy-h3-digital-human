@@ -1,0 +1,563 @@
+{
+  "71": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17+24",
+      "values.a": [
+        "73",
+        1
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0",
+      "title": "Math Expression"
+    }
+  },
+  "50": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "KSamplerSelect"
+    }
+  },
+  "72": {
+    "class_type": "SoundFlow_GetLength",
+    "inputs": {
+      "audio": [
+        "85",
+        0
+      ]
+    },
+    "_meta": {
+      "cnr_id": "soundflow",
+      "ver": "9cb3775172417ce328b88036178dc2fc8a07dbb4",
+      "title": "Audio Get Length"
+    }
+  },
+  "51": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "62",
+        0
+      ],
+      "steps": 6
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "BasicScheduler"
+    }
+  },
+  "73": {
+    "class_type": "ComfyNumberConvert",
+    "inputs": {
+      "value": [
+        "72",
+        0
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.34.0",
+      "title": "Convert Number"
+    }
+  },
+  "95": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "subject_definitions:\n<Subject 1> 是<Picture 1>中的主播：四十岁上下男性，黑色短发向后梳起露出额头，肤色偏黄，无胡须，穿深灰色圆领短袖T恤（胸前印浅色字标），坐在白色网眼靠背办公椅上，双手交叠放在身前桌面下方。他是画面中唯一可见的人物，也是唯一开口说话的人，标记为 (S1)。\n<Picture 1> 是他面部身份、发型、服装、配饰、身体比例、他的坐姿或站姿、他的手位、他手中持有的道具、构图、机位、镜头角度、画面构成、被摄体尺度与背景的严格视觉依据。\n<Audio 1> 是本镜完整的口播音频，1:1 复用为本片最终音轨，对应 (S1) 的说话内容。\n<Subject 2> 是<Picture 1>中主播身后的室内环境。与<Picture 1>完全相同的深色家庭工作室：整体是深棕与近黑色调。左右两侧各立着一排深色木质书架，架上是成排书籍、几盆小绿植和暖黄色小灯。他头顶正后方的深色墙上挂着一块发紫蓝色光的霓虹灯牌，画面最右侧是一张深色木桌与显示器，处在冷蓝紫色光里，画面左上边缘还能看到一支悬臂支架上的黑色话筒。左侧书架间亮着一盏暖色台灯。整体光线是书架的暖琥珀色与霓虹灯牌、桌面的冷蓝紫色混合，从正面柔和地包住他的脸；背景保持轻微虚化，他本人清晰。 该环境在全片保持不变，不引入其它场景。\n\nsummary:\n[reference generation + audio reuse] 一段 16:9 横版 固定机位口播，单镜到底。 <Subject 1> (S1) 待在<Subject 2>中、保持<Picture 1>的姿势，面对镜头用本镜台词的语言说话，只做台词所需的自然面部表演。 画面构图与<Picture 1>相比从头到尾保持一致。 画面色彩保持一致。 摄影机到 S1 的距离在全片保持恒定。 <Audio 1> 1:1 复用为本片完整音轨。 画面干净无边框，不带字幕、不带说明文字、不带任何屏幕文字。\n\nretention_analysis:\n<Subject 1>（出现在 [Shot 1]）：fully_preserved - 完整保留<Picture 1>中可见的人物身份。\n<Picture 1>（[Shot 1] 的机位与构图依据）：fully_preserved - 机位保持静态镜头，位置、高度、角度与到人物的距离都与<Picture 1>一致；构图、被摄体尺度与整体画面色彩从头到尾保持不变。\n<Subject 2>（出现在 [Shot 1]）：fully_preserved - 背景完整保留<Picture 1>的墙面处理、背景元素、色彩体系与光照水平。\n<Audio 1>：fully_copy - <Audio 1> 1:1 复用为本片完整音轨。\n\ndetailed_description:\n[Shot 1] 写实电影质感。画面起于<Picture 1>确立的构图，所在场景为<Subject 2>。<Subject 1> (S1) 就是<Picture 1>里的主播。他保持<Picture 1>中的姿势不变：躯干、双肩、髋部、双臂、双手、双腿与双脚都停在同一位置，双脚踩在原地、不移动也不转向。 本镜为静态镜头，摄影机锁在三脚架上，机位与镜头全程静止。 S1 在画面中的大小与位置与<Picture 1>完全一致，头顶留白相同，到画面左右两侧边缘的间距也相同。 唯一的动作是脸。他在第一个画面上就已经带着一点了然的笑意，眉头是放松的，看着镜头，像是有件事要先告诉大家，而不是从一张空白脸开始。他的眼睛全程看着镜头，不离开镜头。当他讲到这些视频其实是由技能直出的时候，他的一侧眉毛做一次短促而刻意的上挑，同一侧的眼睛略微睁大一点，那一侧的嘴角再向上提一些，像在说出一件别人猜不到的事。说到最后那句今天录个教程给大家的时候，他做一次约五度的小幅点头，像在给这句话盖个章；点完头之后，他的头立刻回到 <Picture 1> 里的水平位置并停在那里。整个过程他的唇形配合 <Audio 1>，加上自然的眨眼、轻微的眼神移动、自然的呼吸。 他说出本镜台词：<d>[Chinese] 像片头这种访谈类型的视频，也是我们技能直出的，今天录一个教程给大家。</d>\n\n整个镜头里，表演都不超出音频的真实边界：不会把没说完的开头补完，也不会在音频实际结束之后延长、重复或继续台词，任何静音或停顿期间嘴部保持闭合。允许自然的眨眼、呼吸、轻微的眼神移动与小幅的头部肩部动作；没有超出主播自然讲述习惯的夸张挥手，没有突然转头，也不会有持续遮挡嘴部的情况。\n\noverall_soundscape:\n室内底噪低而平稳，与安静的空间相符；非语言人声（呼吸声、气息停顿、唇齿音）随 <Audio 1> 的完整信号一并保留；环境事件声与物体动作声只保留原音频里已有的部分，不额外添加。\n\nnon_diegetic_music:\nN/A"
+    },
+    "_meta": {
+      "title": "Text (Multiline)"
+    }
+  },
+  "52": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "Load VAE"
+    }
+  },
+  "53": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "Load VAE"
+    }
+  },
+  "54": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "Load CLIP"
+    }
+  },
+  "55": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "weight_dtype": "default",
+      "unet_name": "Cobijada_H3_Hybrid_Uncensored_pruned_hybrid_int8_convrot_pruned.safetensors"
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "Load Diffusion Model"
+    }
+  },
+  "77": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "42",
+        0
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.34.0",
+      "title": "Conditioning Zero Out"
+    }
+  },
+  "34": {
+    "class_type": "LoadAudio",
+    "inputs": {
+      "audio": "ca456341623a7fa289cd97e8e6d28af58a7f48c3c4c34f9d4fb92f5163dd811e.wav"
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "Load Audio"
+    }
+  },
+  "56": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "minimax_h3_fl2v_lightx2v_turbo_4step_v0.1_comfy.safetensors",
+      "strength_model": 0.6500000000000001,
+      "model": [
+        "55",
+        0
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "Load LoRA"
+    }
+  },
+  "57": {
+    "class_type": "ModelAttentionBackend",
+    "inputs": {
+      "attention": "comfy kitchen attention",
+      "model": [
+        "103",
+        0
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "ModelAttentionBackend"
+    }
+  },
+  "36": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "aa76d19e697849656c8d664bae952ea151df4f9b7c260c7811b582ebd5cd953b.png"
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0",
+      "title": "Load Image"
+    }
+  },
+  "38": {
+    "class_type": "LTXVAudioVAEEncode",
+    "inputs": {
+      "audio": [
+        "85",
+        0
+      ],
+      "audio_vae": [
+        "52",
+        0
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "LTXV Audio VAE Encode"
+    }
+  },
+  "39": {
+    "class_type": "SetLatentNoiseMask",
+    "inputs": {
+      "samples": [
+        "38",
+        0
+      ],
+      "mask": [
+        "40",
+        0
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "Set Latent Noise Mask"
+    }
+  },
+  "102": {
+    "class_type": "SelfLiftAvatarH3Sampler",
+    "inputs": {
+      "highres_weight_cache_gb": 4,
+      "upscaler_model": "h3_upscaler_lms_v0.1.safetensors",
+      "latent_image": [
+        "43",
+        0
+      ],
+      "seed": 381659433878513,
+      "cfg": 1,
+      "w_max": 1,
+      "tiling_axis": "auto",
+      "highres_tiling_mode": "spatial",
+      "transition_step": 4,
+      "positive": [
+        "42",
+        0
+      ],
+      "lowres_scale": 0.5,
+      "tiling_mode": "auto",
+      "sampler": [
+        "50",
+        0
+      ],
+      "negative": [
+        "77",
+        0
+      ],
+      "w_min": 0.5,
+      "low_res_model": [
+        "62",
+        0
+      ],
+      "rho": 0,
+      "highres_token_chunk": 4096,
+      "vae": [
+        "53",
+        0
+      ],
+      "sigmas": [
+        "51",
+        0
+      ],
+      "tiling_tiles": 2,
+      "highres_tiling": false
+    },
+    "_meta": {
+      "title": "selflift-Avatar Sampler (MiniMax H3)"
+    }
+  },
+  "103": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "minimax-h3-realism-people-t2v-i2v-r2v_B.safetensors",
+      "strength_model": 0.8500000000000002,
+      "model": [
+        "56",
+        0
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "Load LoRA"
+    }
+  },
+  "104": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "weight_dtype": "default",
+      "unet_name": "minimax_h3_fused_refdelta_r1024_turbo8_mystic07_int8_convrot_0909.safetensors"
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "Load Diffusion Model"
+    }
+  },
+  "105": {
+    "class_type": "BlockSparseAttention",
+    "inputs": {
+      "selection": "sol-attn",
+      "extra_tokens": 256,
+      "selection.tau": 1.3,
+      "dense_blocks": "",
+      "start_percent": 0.2,
+      "model": [
+        "106",
+        0
+      ],
+      "end_percent": 1,
+      "sink_conditioning": "exact_kv_and_rows",
+      "min_tokens": 12288,
+      "verbose": true
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.37.0",
+      "title": "Model Sparse Attention"
+    }
+  },
+  "106": {
+    "class_type": "MiniMaxH3SigmaShift",
+    "inputs": {
+      "shift_audio": 2,
+      "shift_video": 12,
+      "model": [
+        "57",
+        0
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0",
+      "title": "ModelSamplingMiniMaxH3"
+    }
+  },
+  "61": {
+    "class_type": "ResolutionSelector",
+    "inputs": {
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 2,
+      "multiple": 32
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0",
+      "title": "Resolution Selector (Size)"
+    }
+  },
+  "40": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "width": 64,
+      "value": 0,
+      "height": 64
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "Create Solid Mask"
+    }
+  },
+  "62": {
+    "class_type": "ModelPreviewOverrideKJ",
+    "inputs": {
+      "preview_frames": [
+        "71",
+        1
+      ],
+      "suppress_default_preview": true,
+      "jpeg_quality": 80,
+      "tiny_vae": "taeh3.safetensors",
+      "model": [
+        "105",
+        0
+      ],
+      "preview_fps": 12,
+      "max_resolution": 1024
+    },
+    "_meta": {
+      "title": "Model Preview Override KJ"
+    }
+  },
+  "84": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "71",
+        1
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.34.0",
+      "title": "Preview as Text"
+    }
+  },
+  "41": {
+    "class_type": "LTXVSeparateAVLatent",
+    "inputs": {
+      "av_latent": [
+        "42",
+        1
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "Separate AV Latent"
+    }
+  },
+  "63": {
+    "class_type": "LTXVSeparateAVLatent",
+    "inputs": {
+      "av_latent": [
+        "102",
+        0
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "Separate AV Latent"
+    }
+  },
+  "85": {
+    "class_type": "TrimAudioDuration",
+    "inputs": {
+      "duration": 7.500000000000002,
+      "start_index": 0,
+      "audio": [
+        "34",
+        0
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.34.0",
+      "title": "Trim Audio Duration"
+    }
+  },
+  "42": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "ref_images.ref_image_0": [
+        "36",
+        0
+      ],
+      "width": [
+        "61",
+        0
+      ],
+      "length": [
+        "71",
+        1
+      ],
+      "vae": [
+        "53",
+        0
+      ],
+      "prompt": [
+        "95",
+        0
+      ],
+      "ref_image_size": "max",
+      "audio_vae": [
+        "52",
+        0
+      ],
+      "clip": [
+        "54",
+        0
+      ],
+      "height": [
+        "61",
+        1
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "MiniMax H3 Reference to Video"
+    }
+  },
+  "64": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "vae": [
+        "53",
+        0
+      ],
+      "samples": [
+        "63",
+        0
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "VAE Decode"
+    }
+  },
+  "43": {
+    "class_type": "LTXVConcatAVLatent",
+    "inputs": {
+      "audio_latent": [
+        "39",
+        0
+      ],
+      "video_latent": [
+        "41",
+        0
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0",
+      "title": "Concat AV Latent"
+    }
+  },
+  "65": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": [
+        "64",
+        0
+      ],
+      "pix_fmt": "yuv420p",
+      "format": "video/h264-mp4",
+      "frame_rate": 24,
+      "pingpong": false,
+      "save_output": true,
+      "filename_prefix": "selfliftAvatar",
+      "loop_count": 0,
+      "save_metadata": true,
+      "crf": 12,
+      "trim_to_audio": false,
+      "no_preview": false,
+      "audio": [
+        "85",
+        0
+      ]
+    },
+    "_meta": {
+      "cnr_id": "comfyui-videohelpersuite",
+      "ver": "1.7.9",
+      "title": "Video Combine 🎥🅥🅗🅢"
+    }
+  }
+}

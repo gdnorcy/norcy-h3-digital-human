@@ -1,0 +1,25 @@
+# 凭据 —— 绝不入库
+.apikey
+.apikey.*
+*.apikey
+*key.txt
+*.pem
+account.json
+
+# 本机状态 / 客户数据
+clients/
+out/*整理包*/*.zip
+
+# 本机素材与稿子
+口播稿*
+processed_image*
+*.wav
+*.mp3
+*.flac
+
+# 系统 / 缓存
+.DS_Store
+__pycache__/
+*.pyc
+*.bak-*
+*.bak

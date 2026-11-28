@@ -1,0 +1,94 @@
+{
+  "client": "启元科技",
+  "episode": "第01期-智能客服上线",
+  "episodeId": "第01期-智能客服上线",
+  "createdAt": "2026-09-17 10:31:00",
+
+  "stage": "first",
+  "voiceMode": "clone",
+  "speech": null,
+  "script": "每天接进两百多个咨询，一半问题都是重复的。上线智能客服以后，客户三秒就能拿到答案。这套系统还会把每个问题自动归档，月底一看报表，哪些产品问得最多全都清清楚楚。",
+
+  "aspectRatio": "9:16 (Portrait Widescreen)",
+  "maxSegSec": 15.0,
+  "instanceType": "plus",
+  "workflowId": "2102004118796718081",
+  "allowTemplatePrompt": true,
+
+  "hostDesc": "三十岁出头的男性，短发利落，藏青色西装外套，白色衬衫，戴细黑框眼镜，气质干练",
+  "hostDescEn": "a man in his early thirties with neat short black hair, wearing a navy suit jacket over a white shirt and thin black-framed glasses, with a composed, professional manner",
+  "posture": "",
+
+  "images": { "host": "assets/host.png" },
+
+  "voice": { "timbre": "assets/voice.wav", "emo": null, "emoAlpha": 0 },
+
+  "audioMode": "full_track",
+  "audio": {
+    "mode": "full_track",
+    "file": "audio/clone.flac",
+    "duration": 21.5,
+    "segClips": [
+      { "segment": "s1", "file": "audio/s1.wav", "start": 0.0, "end": 12.2, "duration": 12.2 },
+      { "segment": "s2", "file": "audio/s2.wav", "start": 12.2, "end": 21.5, "duration": 9.3 }
+    ]
+  },
+
+  "tts": {
+    "status": "done",
+    "taskId": "20551234567890",
+    "requestedAt": "2026-09-17 10:32:00",
+    "finishedAt": "2026-09-17 10:33:40",
+    "file": "audio/clone.flac",
+    "expected": 23.4,
+    "duration": 21.5,
+    "truncated": false,
+    "error": null
+  },
+
+  "cuts": {
+    "confirmed": true,
+    "confirmedAt": "2026-09-17 10:41:20",
+    "plan": {
+      "total": 21.5,
+      "hardCut": false,
+      "oversize": false,
+      "notes": [
+        "🔍 音频 21.50s · 检出静音段 5 处 · 吸附到真实停顿 1/1 个边界",
+        "📦 切 2 段（每段 ≈10.75s）"
+      ],
+      "segments": [
+        {
+          "id": "s1", "start": 0.0, "end": 12.2, "durationSec": 12.2,
+          "line": "每天接进两百多个咨询，一半问题都是重复的。上线智能客服以后，客户三秒就能拿到答案。",
+          "syllables": 42, "hard": false, "flag": "✅",
+          "file": "audio/s1.wav", "bytes": 390400
+        },
+        {
+          "id": "s2", "start": 12.2, "end": 21.5, "durationSec": 9.3,
+          "line": "这套系统还会把每个问题自动归档，月底一看报表，哪些产品问得最多全都清清楚楚。",
+          "syllables": 40, "hard": false, "flag": "✅",
+          "file": "audio/s2.wav", "bytes": 297600
+        }
+      ]
+    }
+  },
+
+  "shots": [
+    {
+      "id": "s1", "label": "镜1",
+      "line": "每天接进两百多个咨询，一半问题都是重复的。上线智能客服以后，客户三秒就能拿到答案。",
+      "durationSec": 12.2, "syllables": 42,
+      "audioFile": "audio/s1.wav"
+    },
+    {
+      "id": "s2", "label": "镜2",
+      "line": "这套系统还会把每个问题自动归档，月底一看报表，哪些产品问得最多全都清清楚楚。",
+      "durationSec": 9.3, "syllables": 40,
+      "audioFile": "audio/s2.wav"
+    }
+  ],
+
+  "plan": { "shotCount": 2 },
+  "merge": { "lastOrder": ["s1:v1", "s2:v1"], "output": "成片_v1.mp4" }
+}
